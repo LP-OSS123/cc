@@ -1,0 +1,35 @@
+<!-- 菜品详情页 -->
+<view class="container">
+  <image wx:if="{{!imgFailed}}" class="detail-img" src="{{dish.image_url}}" mode="aspectFill" binderror="onImageError" />
+  <view wx:else class="detail-img-fallback"><text class="fallback-text">{{dish.name[0]}}</text></view>
+  <view class="detail-body">
+    <view class="detail-header">
+      <text class="detail-name">{{dish.name}}</text>
+      <text class="detail-flavor">{{dish.flavor}}</text>
+    </view>
+    <view class="detail-tags">
+      <text class="tag">{{categoryName}}</text>
+      <text class="tag {{dish.difficulty}}">{{difficultyName}}</text>
+    </view>
+    <view class="detail-section" wx:if="{{ingredients.length > 0}}">
+      <text class="section-title">食材清单</text>
+      <view class="ingredient-list">
+        <text class="ingredient-item" wx:for="{{ingredients}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="detail-section" wx:if="{{dish.description}}">
+      <text class="section-title">简介</text>
+      <text class="section-content">{{dish.description}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="float-bar">
+  <view class="quantity-ctrl">
+    <text class="qty-btn" bindtap="decrease">-</text>
+    <text class="qty-value">{{quantity}}</text>
+    <text class="qty-btn" bindtap="increase">+</text>
+  </view>
+  <button class="btn btn-primary" bindtap="addToCart">加入清单</button>
+</view>

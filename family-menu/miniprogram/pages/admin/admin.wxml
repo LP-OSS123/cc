@@ -1,0 +1,138 @@
+<!-- 厨师管理页 -->
+<view class="container">
+  <!-- 密码验证 -->
+  <view class="auth-panel" wx:if="{{!authorized}}">
+    <text class="lock-icon">🔒</text>
+    <text class="auth-title">厨师验证</text>
+    <input class="auth-input" type="password" placeholder="请输入厨师密码" value="{{password}}" bindinput="onPwdInput" />
+    <button class="btn btn-primary" bindtap="doAuth" style="width:100%;margin-top:24rpx;">验证</button>
+  </view>
+
+  <!-- 管理内容 -->
+  <block wx:else>
+    <!-- Tab 切换 -->
+    <view class="admin-tabs">
+      <view class="admin-tab {{activeTab === 'orders' ? 'active' : ''}}" bindtap="switchTab" data-tab="orders">今日订单</view>
+      <view class="admin-tab {{activeTab === 'dishes' ? 'active' : ''}}" bindtap="switchTab" data-tab="dishes">菜谱管理</view>
+    </view>
+
+    <!-- ═══ 今日订单 Tab ═══ -->
+    <view wx:if="{{activeTab === 'orders'}}">
+      <!-- 日期选择 -->
+      <view class="date-bar">
+        <text class="date-arrow" bindtap="prevDay">◀</text>
+        <text class="date-text">{{displayDate}}</text>
+        <text class="date-arrow" bindtap="nextDay">▶</text>
+      </view>
+
+      <!-- 统计 -->
+      <view class="stats-bar" wx:if="{{orders.length > 0}}">
+        <text class="stat">{{totalOrders}} 单</text>
+        <text class="stat">{{totalServings}} 份</text>
+        <text class="stat">{{totalDishes}} 道菜</text>
+      </view>
+
+      <!-- 订单列表 -->
+      <view class="order-list" wx:if="{{orders.length > 0}}">
+        <view class="order-card" wx:for="{{ordersByUser}}" wx:key="user_name">
+          <view class="order-header">
+            <text class="order-user">👩‍🍳 {{item.user_name}}</text>
+            <text class="order-time">{{item.time}}</text>
+          </view>
+          <view class="order-dishes">
+            <text class="order-dish-item" wx:for="{{item.items}}" wx:key="dish_id" wx:for-item="di">
+              {{di.dish_name}} × {{di.quantity}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:else class="empty-state">
+        <text class="icon">🍽️</text>
+        <text class="text">今天还没有人点菜</text>
+      </view>
+
+      <!-- 采购清单按钮 -->
+      <button class="btn btn-primary" wx:if="{{orders.length > 0}}" bindtap="loadShoppingList" style="width:100%;margin-top:24rpx;">
+        查看采购清单
+      </button>
+
+      <!-- 采购清单弹窗 -->
+      <view class="shop-popup-mask" wx:if="{{showShopList}}" bindtap="hideShopList"></view>
+      <view class="shop-popup" wx:if="{{showShopList}}">
+        <view class="shop-header">
+          <text class="shop-title">采购清单</text>
+          <text class="shop-date">{{displayDate}}</text>
+          <text class="shop-close" bindtap="hideShopList">✕</text>
+        </view>
+        <scroll-view class="shop-body" scroll-y>
+          <block wx:for="{{shopList}}" wx:key="name">
+            <view class="shop-group">
+              <text class="shop-group-name">【{{item.name}}】</text>
+              <text class="shop-item" wx:for="{{item.items}}" wx:key="ingredient" wx:for-item="ing">
+                {{ing.ingredient}} × {{ing.total_quantity}}
+              </text>
+            </view>
+          </block>
+          <view wx:if="{{shopList.length === 0}}" class="empty-state" style="padding:60rpx 0;">
+            <text class="text">暂无采购数据</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- ═══ 菜谱管理 Tab ═══ -->
+    <view wx:if="{{activeTab === 'dishes'}}">
+      <!-- 分类筛选 -->
+      <scroll-view class="category-tabs" scroll-x enable-flex>
+        <view class="category-tab {{manageCategory === '' ? 'active' : ''}}" bindtap="filterManage" data-category="">全部</view>
+        <block wx:for="{{categories}}" wx:key="category">
+          <view class="category-tab {{manageCategory === item.category ? 'active' : ''}}" bindtap="filterManage" data-category="{{item.category}}">{{item.name}}</view>
+        </block>
+      </scroll-view>
+
+      <!-- 添加按钮 -->
+      <button class="btn btn-outline" bindtap="showAddForm" style="width:100%;margin:16rpx 0;">+ 添加新菜品</button>
+
+      <!-- 添加/编辑表单弹窗 -->
+      <view class="form-mask" wx:if="{{showForm}}"></view>
+      <view class="form-panel" wx:if="{{showForm}}">
+        <text class="form-title">{{editingDish ? '编辑菜品' : '添加新菜'}}</text>
+        <input class="form-input" placeholder="菜名" value="{{formData.name}}" data-field="name" bindinput="onFormField" />
+        <view class="form-row">
+          <picker class="form-picker" mode="selector" range="{{categoryNames}}" value="{{formCategoryIdx}}" bindchange="onCategoryChange">
+            <view class="picker-text">{{formData.category ? categoryMap[formData.category] : '选择分类'}}</view>
+          </picker>
+          <picker class="form-picker" mode="selector" range="{{difficultyOptions}}" value="{{formDiffIdx}}" bindchange="onDiffChange">
+            <view class="picker-text">{{formData.difficulty || '难度'}}</view>
+          </picker>
+        </view>
+        <input class="form-input" placeholder="口味 (如: 酸甜 麻辣)" value="{{formData.flavor}}" data-field="flavor" bindinput="onFormField" />
+        <input class="form-input" placeholder="图片链接 (URL)" value="{{formData.image_url}}" data-field="image_url" bindinput="onFormField" />
+        <textarea class="form-textarea" placeholder="食材清单 (逗号分隔, 如: 五花肉,冰糖,八角)" value="{{formData.ingredients}}" data-field="ingredients" bindinput="onFormField" />
+        <textarea class="form-textarea" placeholder="简介 (可选)" value="{{formData.description}}" data-field="description" bindinput="onFormField" style="height:100rpx;" />
+        <view class="form-actions">
+          <button class="btn btn-outline" bindtap="hideForm">取消</button>
+          <button class="btn btn-primary" bindtap="saveDish">{{editingDish ? '保存修改' : '添加'}}</button>
+        </view>
+      </view>
+
+      <!-- 菜品管理列表 -->
+      <view class="manage-list">
+        <view class="manage-item" wx:for="{{manageDishes}}" wx:key="id">
+          <image wx:if="{{!imgErrors[item.id]}}" class="manage-img" src="{{item.image_url}}" mode="aspectFill" binderror="onImageError" data-id="{{item.id}}" />
+          <view wx:else class="manage-img-fallback"><text class="fallback-text">{{item.name[0]}}</text></view>
+          <view class="manage-info">
+            <text class="manage-name">{{item.name}}</text>
+            <text class="manage-meta">{{categoryMap[item.category]}} | {{item.flavor}}</text>
+          </view>
+          <view class="manage-actions">
+            <text class="ma-btn edit" bindtap="editDish" data-id="{{item.id}}">编辑</text>
+            <text class="ma-btn delete" bindtap="deleteDish" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

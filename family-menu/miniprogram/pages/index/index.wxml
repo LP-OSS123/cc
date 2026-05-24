@@ -1,0 +1,47 @@
+<!-- 菜单浏览首页 -->
+<view class="container">
+  <!-- 分类标签 -->
+  <scroll-view class="category-tabs" scroll-x enable-flex>
+    <view class="category-tab {{activeCategory === '' ? 'active' : ''}}" bindtap="switchCategory" data-category="">
+      全部
+    </view>
+    <block wx:for="{{categories}}" wx:key="category">
+      <view class="category-tab {{activeCategory === item.category ? 'active' : ''}}" bindtap="switchCategory" data-category="{{item.category}}">
+        {{item.name}}
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 菜品网格 -->
+  <view wx:if="{{dishes.length > 0}}" class="dish-grid">
+    <block wx:for="{{dishes}}" wx:key="id">
+      <view class="dish-card" bindtap="goDetail" data-id="{{item.id}}">
+        <image wx:if="{{!imgErrors[item.id]}}" class="dish-img" src="{{item.image_url}}" mode="aspectFill" lazy-load binderror="onImageError" data-id="{{item.id}}" />
+        <view wx:else class="dish-img-fallback"><text class="fallback-text">{{item.name[0]}}</text></view>
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-meta">
+            <text class="dish-flavor">{{item.flavor}}</text>
+            <text class="dish-difficulty {{item.difficulty}}">{{item.difficulty === 'easy' ? '简单' : item.difficulty === 'medium' ? '中等' : '稍难'}}</text>
+          </view>
+        </view>
+        <view class="dish-add-btn" catchtap="quickAdd" data-id="{{item.id}}">+</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="icon">🍳</text>
+    <text class="text">暂无菜品</text>
+  </view>
+</view>
+
+<!-- 浮动底栏 -->
+<view class="float-bar" wx:if="{{cartCount > 0}}">
+  <view class="cart-summary">
+    <text class="cart-count">{{cartCount}}</text>
+    <text class="cart-label">份已选</text>
+  </view>
+  <button class="btn btn-primary" bindtap="goCart">查看清单</button>
+</view>

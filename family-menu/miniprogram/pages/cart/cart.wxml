@@ -1,0 +1,44 @@
+<!-- 点菜清单页 -->
+<view class="container">
+  <!-- 用户名设置 -->
+  <view class="user-bar">
+    <text class="user-label">点菜人：</text>
+    <input class="user-input" placeholder="输入你的昵称" value="{{userName}}" bindinput="onNameInput" maxlength="12" />
+  </view>
+
+  <!-- 清单列表 -->
+  <view wx:if="{{cartItems.length > 0}}" class="cart-list">
+    <block wx:for="{{cartItems}}" wx:key="dishId">
+      <view class="cart-item">
+        <image wx:if="{{!imgErrors[item.dishId]}}" class="cart-img" src="{{item.image_url}}" mode="aspectFill" binderror="onImageError" data-id="{{item.dishId}}" />
+        <view wx:else class="cart-img-fallback"><text class="fallback-text">{{item.name[0]}}</text></view>
+        <view class="cart-info">
+          <text class="cart-name">{{item.name}}</text>
+          <text class="cart-flavor">{{item.flavor}}</text>
+        </view>
+        <view class="cart-qty-ctrl">
+          <text class="cq-btn" bindtap="decrease" data-id="{{item.dishId}}">-</text>
+          <text class="cq-value">{{item.quantity}}</text>
+          <text class="cq-btn" bindtap="increase" data-id="{{item.dishId}}">+</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="icon">📋</text>
+    <text class="text">还没点菜哦 ~ 去菜单页看看吧</text>
+  </view>
+</view>
+
+<!-- 底部提交栏 -->
+<view class="float-bar" wx:if="{{cartItems.length > 0}}">
+  <view class="cart-summary">
+    <text class="summary-count">{{totalCount}} 份</text>
+    <text class="summary-dish">{{cartItems.length}} 道菜</text>
+  </view>
+  <button class="btn btn-primary" bindtap="submitOrder" disabled="{{!userName}}">
+    {{userName ? '提交菜单' : '请先输入昵称'}}
+  </button>
+</view>

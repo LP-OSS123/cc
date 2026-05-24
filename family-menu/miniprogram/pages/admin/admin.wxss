@@ -1,0 +1,268 @@
+/* 密码验证 */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 48rpx;
+}
+.lock-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.auth-title { font-size: 36rpx; font-weight: 600; margin-bottom: 32rpx; color: #333; }
+.auth-input {
+  display: block;
+  width: 520rpx;
+  padding: 24rpx 28rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  text-align: center;
+  background: #fff;
+}
+
+/* Admin Tabs */
+.admin-tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+.admin-tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 12rpx;
+}
+.admin-tab.active {
+  background: #e74c3c;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 日期栏 */
+.date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+.date-arrow {
+  font-size: 28rpx;
+  color: #e74c3c;
+  padding: 8rpx 16rpx;
+}
+.date-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 统计栏 */
+.stats-bar {
+  display: flex;
+  padding: 16rpx 0;
+  justify-content: center;
+}
+.stat {
+  font-size: 26rpx;
+  color: #e74c3c;
+  font-weight: 600;
+  background: #fff;
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  margin-right: 24rpx;
+}
+
+/* 订单卡片 */
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+.order-user { font-size: 28rpx; font-weight: 600; color: #333; }
+.order-time { font-size: 22rpx; color: #999; }
+.order-dishes { display: flex; flex-wrap: wrap; }
+.order-dish-item {
+  font-size: 24rpx;
+  color: #e74c3c;
+  background: #fef0f0;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 采购清单弹窗 */
+.shop-popup-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+.shop-popup {
+  position: fixed;
+  top: 10%; left: 5%; right: 5%; bottom: 5%;
+  background: #fff;
+  border-radius: 24rpx;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.shop-title { font-size: 32rpx; font-weight: 600; }
+.shop-date { font-size: 24rpx; color: #999; }
+.shop-close { font-size: 36rpx; color: #999; padding: 8rpx; }
+.shop-body { flex: 1; padding: 20rpx 32rpx; }
+.shop-group { margin-bottom: 20rpx; }
+.shop-group-name { font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 8rpx; color: #333; }
+.shop-item {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  padding: 6rpx 0;
+  border-bottom: 1rpx dashed #f0f0f0;
+}
+
+/* 菜谱管理列表 */
+.manage-list { margin-top: 16rpx; }
+.manage-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 10rpx;
+}
+.manage-img {
+  width: 100rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  background: #eee;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+.manage-img-fallback {
+  width: 100rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  background: #f5f5f5;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.manage-img-fallback .fallback-text {
+  font-size: 36rpx;
+  color: #ccc;
+  font-weight: 700;
+}
+.manage-info { flex: 1; }
+.manage-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+.manage-meta {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+.manage-actions {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.ma-btn {
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  margin-bottom: 6rpx;
+}
+.ma-btn.edit { color: #3498db; background: #eaf4fd; }
+.ma-btn.delete { color: #e74c3c; background: #fdedec; }
+
+/* 表单弹窗 */
+.form-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+.form-panel {
+  position: fixed;
+  top: 8%;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 8%;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+  z-index: 201;
+  overflow-y: auto;
+}
+.form-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 28rpx;
+  text-align: center;
+}
+.form-input {
+  display: block;
+  width: auto;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  margin-bottom: 18rpx;
+  background: #fafafa;
+}
+.form-textarea {
+  display: block;
+  width: auto;
+  height: 130rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  margin-bottom: 18rpx;
+  background: #fafafa;
+}
+.form-row {
+  display: flex;
+  margin-bottom: 18rpx;
+}
+.form-picker {
+  flex: 1;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  margin-right: 12rpx;
+  background: #fafafa;
+}
+.form-picker:last-child { margin-right: 0; }
+.picker-text { font-size: 28rpx; color: #666; }
+.form-actions {
+  display: flex;
+  margin-top: 16rpx;
+}
+.form-actions .btn { flex: 1; margin-right: 16rpx; }
+.form-actions .btn:last-child { margin-right: 0; }
