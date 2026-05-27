@@ -1,7 +1,7 @@
 App({
   globalData: {
     userName: '',
-    apiBase: 'http://192.168.3.2:8000', // 开发环境用本机局域网IP，部署后改为 ngrok HTTPS 地址
+    apiBase: 'https://recharger-paralyze-posing.ngrok-free.dev',
     cartItems: {},  // {dishId: quantity}
   },
 

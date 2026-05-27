@@ -56,6 +56,7 @@ Page({
       this.setData({ currentDate: this.getToday(), displayDate: this.getToday() });
       this.loadCategories();
       this.loadOrders();
+      if (this.data.activeTab === 'dishes') this.loadManageDishes();
     }
   },
 
@@ -74,7 +75,11 @@ Page({
   },
 
   // ── Tab ──
-  switchTab(e) { this.setData({ activeTab: e.currentTarget.dataset.tab }); },
+  switchTab(e) {
+    const tab = e.currentTarget.dataset.tab;
+    this.setData({ activeTab: tab });
+    if (tab === 'dishes') this.loadManageDishes();
+  },
 
   // ── 日期 ──
   getToday() {
@@ -106,7 +111,7 @@ Page({
       const userMap = {};
       orders.forEach(o => {
         if (!userMap[o.user_name]) {
-          userMap[o.user_name] = { user_name: o.user_name, items: [], time: o.created_at };
+          userMap[o.user_name] = { user_name: o.user_name, items: [], time: o.order_date };
         }
         userMap[o.user_name].items.push({
           dish_id: o.dish_id,

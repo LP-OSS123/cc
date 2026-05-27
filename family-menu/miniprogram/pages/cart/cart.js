@@ -83,7 +83,7 @@ Page({
       wx.hideLoading();
       wx.showToast({ title: '点菜成功！', icon: 'success' });
       app.clearCart();
-      this.refreshCart();
+      setTimeout(() => wx.switchTab({ url: '/pages/index/index' }), 1000);
     }).catch(() => {
       wx.hideLoading();
       wx.showToast({ title: '提交失败，请稍后再试', icon: 'none' });

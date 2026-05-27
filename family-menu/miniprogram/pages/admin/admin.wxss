@@ -126,7 +126,7 @@
 .shop-title { font-size: 32rpx; font-weight: 600; }
 .shop-date { font-size: 24rpx; color: #999; }
 .shop-close { font-size: 36rpx; color: #999; padding: 8rpx; }
-.shop-body { flex: 1; padding: 20rpx 32rpx; }
+.shop-body { flex: 1; padding: 20rpx 32rpx; height: 0; }
 .shop-group { margin-bottom: 20rpx; }
 .shop-group-name { font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 8rpx; color: #333; }
 .shop-item {
