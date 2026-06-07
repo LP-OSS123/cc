@@ -1,0 +1,42 @@
+/* 首页 — 今日横幅 */
+.today-banner {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 16px;
+  padding: 24px 12px;
+  margin-bottom: 12px;
+  display: flex;
+}
+.today-item { flex: 1; text-align: center; }
+.today-num  { display: block; font-size: 28px; font-weight: 700; color: #1E40AF; margin-bottom: 4px; }
+.today-label { display: block; font-size: 13px; color: #3B82F6; }
+
+/* 本月概览 */
+.month-row { display: flex; gap: 12px; padding: 16px; }
+.month-item { flex: 1; display: flex; align-items: center; gap: 12px; }
+.month-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+}
+.icon-order  { background: #DBEAFE; }
+.icon-income { background: #D1FAE5; }
+.month-num   { display: block; font-size: 20px; font-weight: 700; color: #475569; }
+.month-label { display: block; font-size: 12px; color: #94A3B8; margin-top: 2px; }
+
+/* 记一笔 */
+.add-fab {
+  background: #60A5FA;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.add-fab-icon { font-size: 32px; color: #FFFFFF; font-weight: 300; line-height: 1; }
+.add-fab-text { font-size: 13px; color: rgba(255,255,255,0.9); margin-top: 6px; }
+
+/* 用量 */
+.usage-card { text-align: center; padding: 14px 16px; }
+.usage-card.is-pro { background: #EEF2FF; border-color: #C7D2FE; }
+.usage-text { font-size: 13px; color: #64748B; display: block; margin-bottom: 8px; }
+.usage-card.is-pro .usage-text { color: #4338CA; }

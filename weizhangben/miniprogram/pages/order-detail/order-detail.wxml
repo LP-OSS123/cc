@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card" wx:if="{{order}}">
+    <view class="detail-row">
+      <text class="detail-label">商品名称</text>
+      <text class="detail-value">{{order.productName}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">金额</text>
+      <text class="detail-value price">¥{{order.amount}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">数量</text>
+      <text class="detail-value">{{order.quantity || 1}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">客户</text>
+      <text class="detail-value">{{order.customerName}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{order.customerPhone}}">
+      <text class="detail-label">电话</text>
+      <text class="detail-value">{{order.customerPhone}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">状态</text>
+      <text class="tag-{{order.status}}">{{statusMap[order.status]}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{order.note}}">
+      <text class="detail-label">备注</text>
+      <text class="detail-value">{{order.note}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">创建时间</text>
+      <text class="detail-value">{{formatTime(order.createdAt)}}</text>
+    </view>
+  </view>
+
+  <view class="actions" wx:if="{{order}}">
+    <button class="btn-outline" wx:if="{{order.status === 'pending'}}" bindtap="changeStatus" data-status="shipped">标记已发货</button>
+    <button class="btn-outline" wx:if="{{order.status === 'shipped'}}" bindtap="changeStatus" data-status="completed">标记已完成</button>
+    <button class="btn-outline" wx:if="{{order.status === 'shipped' || order.status === 'completed'}}" bindtap="changeStatus" data-status="pending">回退待发货</button>
+    <button class="btn-outline" bindtap="editOrder">编辑订单</button>
+  </view>
+</view>

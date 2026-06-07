@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="card customer-card" wx:if="{{customer}}">
+    <view class="customer-avatar-lg">{{customer.name[0]}}</view>
+    <text class="customer-name-lg">{{customer.name}}</text>
+    <text class="customer-phone" wx:if="{{customer.phone}}">{{customer.phone}}</text>
+    <view class="customer-stats">
+      <view class="cust-stat-item">
+        <text class="cust-stat-num">{{customer.totalOrders}}</text>
+        <text class="cust-stat-label">累计订单</text>
+      </view>
+      <view class="cust-stat-item">
+        <text class="cust-stat-num">¥{{customer.totalSpentStr}}</text>
+        <text class="cust-stat-label">累计消费</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">历史订单</view>
+  <view wx:if="{{orders.length > 0}}">
+    <view class="card order-item" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-header">
+        <text class="order-product">{{item.productName}}</text>
+        <text class="order-amount">¥{{item.amount}}</text>
+      </view>
+      <view class="order-info">
+        <text>{{item.createdAtStr}}</text>
+        <text class="tag-{{item.status}}">{{statusMap[item.status]}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state" style="padding:30px;">
+    <text>暂无订单</text>
+  </view>
+</view>

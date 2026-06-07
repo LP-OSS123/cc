@@ -1,0 +1,36 @@
+<view class="container">
+  <form bindsubmit="onSubmit">
+    <view class="card">
+      <view class="time-row" wx:if="{{!isEdit}}">
+        <text class="time-text">{{currentTime}}</text>
+      </view>
+      <view class="form-group">
+        <text class="input-label">商品名称 *</text>
+        <input class="input-field" placeholder="例如：纯棉T恤 M码" value="{{productName}}" bindinput="onFieldChange" data-field="productName" />
+      </view>
+      <view class="form-group">
+        <text class="input-label">金额（元）*</text>
+        <input class="input-field" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onFieldChange" data-field="amount" />
+      </view>
+      <view class="form-group">
+        <text class="input-label">客户姓名 *</text>
+        <input class="input-field" placeholder="客户名字或昵称" value="{{customerName}}" bindinput="onFieldChange" data-field="customerName" />
+      </view>
+      <view class="form-group">
+        <text class="input-label">客户电话（选填）</text>
+        <input class="input-field" type="number" placeholder="方便联系客户" value="{{customerPhone}}" bindinput="onFieldChange" data-field="customerPhone" />
+      </view>
+      <view class="form-group">
+        <text class="input-label">数量</text>
+        <input class="input-field" type="number" placeholder="1" value="{{quantity}}" bindinput="onFieldChange" data-field="quantity" />
+      </view>
+      <view class="form-group">
+        <text class="input-label">备注（选填）</text>
+        <textarea class="input-field" placeholder="尺码、颜色、地址等..." value="{{note}}" bindinput="onFieldChange" data-field="note" />
+      </view>
+    </view>
+    <button class="btn-primary" form-type="submit" disabled="{{submitting}}" style="width:100%; margin-top:16px;">
+      {{submitting ? '保存中...' : (isEdit ? '更新订单' : '保存订单')}}
+    </button>
+  </form>
+</view>

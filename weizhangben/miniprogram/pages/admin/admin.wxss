@@ -1,0 +1,4 @@
+/* 管理后台 */
+.section-title { display: block; font-size: 16px; font-weight: 700; color: #475569; margin-bottom: 16px; }
+.result { display: block; text-align: center; margin-top: 12px; font-size: 14px; color: #EF4444; }
+.result.ok { color: #059669; }

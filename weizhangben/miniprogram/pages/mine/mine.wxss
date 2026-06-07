@@ -1,0 +1,43 @@
+/* 我的 */
+.plan-card { background: #60A5FA; color: #FFFFFF; text-align: center; padding: 24px 16px; }
+.plan-card.pro { background: #475569; }
+.plan-title { display: block; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.plan-desc  { display: block; font-size: 14px; opacity: 0.85; margin-bottom: 4px; }
+
+.upgrade-section { text-align: center; padding: 8px 0; }
+.upgrade-title   { display: block; font-size: 18px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+.upgrade-title.pro-title { color: #60A5FA; }
+.upgrade-title.review-title { color: #94A3B8; }
+.upgrade-price   { display: block; font-size: 28px; font-weight: 700; color: #EF4444; margin-bottom: 4px; }
+.upgrade-feature { display: block; font-size: 13px; color: #94A3B8; margin-bottom: 12px; }
+
+.btn-upgrade {
+  width: 100%; background: #60A5FA; color: #FFFFFF;
+  border-radius: 10px; padding: 14px 0; font-size: 16px;
+  text-align: center; box-sizing: border-box; border: none; line-height: 1.4;
+}
+.btn-upgrade::after { border: none; }
+
+.info-list { padding: 0; }
+.info-item  { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #F1F5F9; }
+.info-item:last-child { border-bottom: none; }
+.info-value { color: #94A3B8; font-size: 13px; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45); z-index: 999;
+}
+.modal-card {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 300px; background: #FFFFFF; border-radius: 16px;
+  padding: 28px 24px 20px; z-index: 1000; text-align: center;
+}
+.modal-title   { display: block; font-size: 18px; font-weight: 700; color: #475569; margin-bottom: 8px; }
+.modal-content { display: block; font-size: 13px; color: #94A3B8; margin-bottom: 16px; }
+.modal-wechat-row { display: flex; align-items: center; justify-content: space-between; background: #F1F5F9; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.modal-wechat   { font-size: 14px; color: #475569; }
+.modal-copy-btn { background: #60A5FA; color: #FFFFFF; border: none; border-radius: 6px; padding: 6px 16px; font-size: 13px; line-height: 1.4; }
+.modal-copy-btn::after { border: none; }
+.modal-close-btn { width: 100%; background: #F1F5F9; color: #64748B; border: none; border-radius: 8px; padding: 10px 0; font-size: 14px; }
+.modal-close-btn::after { border: none; }

@@ -1,0 +1,197 @@
+/* ===== 微账本 — 全局样式 =====
+   Flat Design, 极简蓝白配色
+   Primary: #60A5FA | Bg: #F1F5F9 | Surface: #FFFFFF */
+
+/* ===== 基础 ===== */
+page {
+  background-color: #F1F5F9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #E2E8F0;
+}
+
+/* ===== 按钮 ===== */
+.btn-primary {
+  background-color: #60A5FA;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+.btn-primary:active { background-color: #3B82F6; }
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: #60A5FA;
+  border: 1.5px solid #60A5FA;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.btn-danger {
+  background-color: #EF4444;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ===== 状态标签 ===== */
+.tag-pending  { color: #D97706; background: #FFFBEB; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.tag-shipped  { color: #4F46E5; background: #EEF2FF; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.tag-completed { color: #059669; background: #ECFDF5; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+
+/* ===== 表单 ===== */
+.input-field {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 46px;
+  box-sizing: border-box;
+  background: #F8FAFC;
+  color: #475569;
+}
+.input-field:focus { border-color: #60A5FA; background: #FFFFFF; }
+
+textarea.input-field {
+  height: 80px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group:last-child { margin-bottom: 0; }
+
+/* ===== 搜索栏 ===== */
+.search-bar {
+  margin-bottom: 12px;
+}
+.search-bar .input-field {
+  background: #FFFFFF;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 21px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+/* ===== 筛选标签 ===== */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+.filter-tab {
+  padding: 7px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #64748B;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.filter-tab.active {
+  background: #60A5FA;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #94A3B8;
+}
+.empty-state text {
+  font-size: 14px;
+}
+.empty-link {
+  margin-top: 8px;
+  color: #60A5FA;
+  font-size: 14px;
+}
+.empty-hint {
+  margin-top: 8px;
+  color: #94A3B8;
+  font-size: 13px;
+}
+
+/* ===== 进度条 ===== */
+progress {
+  width: 100%;
+}
+
+/* ===== 告警横幅 ===== */
+.warning-banner {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.warning-banner text {
+  font-size: 13px;
+  color: #B45309;
+  font-weight: 500;
+}
+
+.danger-banner {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.danger-banner text {
+  font-size: 13px;
+  color: #B91C1C;
+  font-weight: 500;
+}

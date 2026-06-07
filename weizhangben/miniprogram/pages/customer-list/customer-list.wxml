@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="input-field" placeholder="搜索客户姓名..." value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <view wx:if="{{customers.length > 0}}">
+    <view class="card customer-item" wx:for="{{customers}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="customer-avatar">{{item.name[0]}}</view>
+      <view class="customer-body">
+        <text class="customer-name">{{item.name}}</text>
+        <text class="customer-meta">{{item.totalOrders}} 笔订单 · 累计 ¥{{item.totalSpentStr}}</text>
+      </view>
+      <view class="customer-arrow">›</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text>暂无客户</text>
+    <text class="empty-hint">新增订单时会自动创建客户</text>
+  </view>
+</view>

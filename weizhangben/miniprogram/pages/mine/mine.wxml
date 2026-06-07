@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 即将到期提醒（审核期间也隐藏，避免"续费"文案） -->
+  <view class="danger-banner" wx:if="{{expireWarning && !reviewMode}}">
+    <text>专业版将于 {{expireDate}} 到期（剩 {{remainDays}} 天），请及时续费</text>
+  </view>
+
+  <view class="card plan-card {{isPro ? 'pro' : ''}}">
+    <text class="plan-title">{{isPro ? '专业版' : '免费版'}}</text>
+    <text class="plan-desc" wx:if="{{!isPro}}">已记录 {{orderCount}}/{{maxOrders}} 条订单</text>
+    <text class="plan-desc" wx:else>无限订单 · 剩余 {{remainDays}} 天</text>
+    <progress wx:if="{{!isPro}}" percent="{{usagePercent}}" stroke-width="6" backgroundColor="rgba(255,255,255,0.3)" activeColor="#fff" border-radius="3" style="margin-top:12px;" />
+  </view>
+
+  <!-- 免费版用量预警 -->
+  <view class="warning-banner" wx:if="{{showLimitWarning && !reviewMode}}">
+    <text>已用 {{orderCount}}/{{maxOrders}} 条，即将达到免费版上限，建议升级</text>
+  </view>
+
+  <!-- 升级入口（审核期间隐藏） -->
+  <view class="card" wx:if="{{!isPro && !reviewMode}}">
+    <view class="upgrade-section">
+      <text class="upgrade-title">升级专业版</text>
+      <text class="upgrade-price">¥9.9/月</text>
+      <text class="upgrade-feature">解锁无限订单记录</text>
+      <button class="btn-upgrade" bindtap="openUpgrade">立即升级</button>
+    </view>
+  </view>
+
+  <!-- 专业版状态 -->
+  <view class="card" wx:if="{{isPro}}">
+    <view class="upgrade-section">
+      <text class="upgrade-title pro-title">已激活专业版</text>
+      <text class="upgrade-feature">到期时间：{{expireDate}}</text>
+    </view>
+  </view>
+
+  <!-- 审核模式 -->
+  <view class="card" wx:if="{{reviewMode && !isPro}}">
+    <view class="upgrade-section">
+      <text class="upgrade-title review-title">当前版本</text>
+      <text class="upgrade-feature">微信搜索「微账本」使用</text>
+    </view>
+  </view>
+
+  <view class="card info-list">
+    <view class="info-item" bindlongpress="goAdmin">
+      <text>版本</text>
+      <text class="info-value">V1.0</text>
+    </view>
+    <view class="info-item" bindlongpress="copyWechat">
+      <text>客服微信</text>
+      <text class="info-value">13875945401</text>
+    </view>
+    <view class="info-item" bindtap="copyId">
+      <text>我的ID</text>
+      <text class="info-value">{{userId}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 自定义升级弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="closeUpgrade"></view>
+<view class="modal-card" wx:if="{{showModal}}">
+  <text class="modal-title">升级专业版</text>
+  <text class="modal-content">添加客服微信完成支付后开通</text>
+  <view class="modal-wechat-row">
+    <text class="modal-wechat">微信号：13875945401</text>
+    <button class="modal-copy-btn" bindtap="doCopyWechat">复制</button>
+  </view>
+  <button class="modal-close-btn" bindtap="closeUpgrade">关闭</button>
+</view>

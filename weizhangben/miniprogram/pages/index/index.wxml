@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 今日概览 -->
+  <view class="today-banner">
+    <view class="today-item">
+      <text class="today-num">{{todayStats.count}}</text>
+      <text class="today-label">今日订单</text>
+    </view>
+    <view class="today-item">
+      <text class="today-num">¥{{todayStats.amount}}</text>
+      <text class="today-label">今日收入</text>
+    </view>
+  </view>
+
+  <!-- 本月概览 -->
+  <view class="card month-row">
+    <view class="month-item">
+      <view class="month-icon icon-order"></view>
+      <view class="month-body">
+        <text class="month-num">{{monthStats.count}}</text>
+        <text class="month-label">本月订单</text>
+      </view>
+    </view>
+    <view class="month-item">
+      <view class="month-icon icon-income"></view>
+      <view class="month-body">
+        <text class="month-num">¥{{monthStats.amount}}</text>
+        <text class="month-label">本月收入</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷记一笔 -->
+  <view class="add-fab" bindtap="goAddOrder">
+    <text class="add-fab-icon">+</text>
+    <text class="add-fab-text">记一笔</text>
+  </view>
+
+  <!-- 免费版用量预警 -->
+  <view class="warning-banner" wx:if="{{showLimitWarning && !reviewMode}}">
+    <text>已用 {{orderCount}}/{{maxOrders}} 条，即将达到免费版上限，建议升级</text>
+  </view>
+
+  <!-- 用量 -->
+  <view class="card usage-card {{isPro ? 'is-pro' : ''}}" wx:if="{{!reviewMode}}">
+    <text class="usage-text">{{isPro ? '专业版 · 无限使用' : '免费版 · 已用 ' + orderCount + '/' + maxOrders + ' 条'}}</text>
+    <progress wx:if="{{!isPro}}" percent="{{usagePercent}}" stroke-width="5" backgroundColor="#E2E8F0" activeColor="#60A5FA" border-radius="3" />
+  </view>
+</view>

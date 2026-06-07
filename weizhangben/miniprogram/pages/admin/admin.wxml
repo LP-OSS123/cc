@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 开通专业版 -->
+  <view class="card">
+    <text class="section-title">开通专业版</text>
+    <view class="form-group">
+      <text class="input-label">管理员密码</text>
+      <input class="input-field" type="password" placeholder="请输入密码" value="{{upgradePwd}}" bindinput="onFieldChange" data-field="upgradePwd" />
+    </view>
+    <view class="form-group">
+      <text class="input-label">用户ID（完整openid）</text>
+      <input class="input-field" placeholder="用户发来的ID" value="{{targetOpenid}}" bindinput="onFieldChange" data-field="targetOpenid" />
+    </view>
+    <view class="form-group">
+      <text class="input-label">开通天数</text>
+      <input class="input-field" type="number" placeholder="30" value="{{days}}" bindinput="onFieldChange" data-field="days" />
+    </view>
+    <view class="btn-primary" catchtap="doUpgrade">确认开通</view>
+    <text class="result {{upgradeOk ? 'ok' : ''}}" wx:if="{{upgradeMsg}}">{{upgradeMsg}}</text>
+  </view>
+
+  <!-- 重置用户 -->
+  <view class="card">
+    <text class="section-title">重置用户数据</text>
+    <view class="form-group">
+      <text class="input-label">管理员密码</text>
+      <input class="input-field" type="password" placeholder="请输入密码" value="{{resetPwd}}" bindinput="onFieldChange" data-field="resetPwd" />
+    </view>
+    <view class="form-group">
+      <text class="input-label">用户ID（完整openid）</text>
+      <input class="input-field" placeholder="要重置的用户ID" value="{{resetOpenid}}" bindinput="onFieldChange" data-field="resetOpenid" />
+    </view>
+    <view class="btn-danger" catchtap="doReset">确认重置</view>
+    <text class="result {{resetOk ? 'ok' : ''}}" wx:if="{{resetMsg}}">{{resetMsg}}</text>
+  </view>
+</view>

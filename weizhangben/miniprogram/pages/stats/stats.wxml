@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 年月选择器 -->
+  <picker mode="date" fields="month" value="{{pickerValue}}" bindchange="onMonthChange">
+    <view class="picker-row">
+      <text class="picker-label">统计月份</text>
+      <view class="picker-value">
+        <text class="picker-text">{{selectedYear}} 年 {{selectedMonth}} 月</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </view>
+  </picker>
+
+  <!-- 月度概览 -->
+  <view class="stats-header">
+    <view class="stats-header-item">
+      <text class="stats-header-num">¥{{monthAmount}}</text>
+      <text class="stats-header-label">当月收入</text>
+    </view>
+    <view class="stats-header-divider"></view>
+    <view class="stats-header-item">
+      <text class="stats-header-num">{{monthCount}}</text>
+      <text class="stats-header-label">当月订单</text>
+    </view>
+    <view class="stats-header-divider"></view>
+    <view class="stats-header-item">
+      <text class="stats-header-num">¥{{avgDaily}}</text>
+      <text class="stats-header-label">日均收入</text>
+    </view>
+  </view>
+
+  <!-- 每日收入柱状图 -->
+  <view class="card chart-card">
+    <text class="chart-title">每日收入</text>
+    <scroll-view scroll-x class="chart-scroll">
+      <view class="bar-chart">
+        <view class="bar-item" wx:for="{{dailyStats}}" wx:key="day">
+          <view class="bar-fill" style="height: {{item.percent}}%; background: {{item.amount > 0 ? '#60A5FA' : '#E2E8F0'}};"></view>
+          <text class="bar-label">{{item.day}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单状态分布 -->
+  <view class="card chart-card">
+    <text class="chart-title">订单状态分布</text>
+    <view class="status-bars">
+      <view class="status-row" wx:for="{{statusDist}}" wx:key="status">
+        <text class="status-name">{{item.name}}</text>
+        <view class="status-bar-track">
+          <view class="status-bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+        <text class="status-count">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{monthCount === 0}}" class="empty-state">
+    <text>该月暂无数据</text>
+    <text class="empty-link" bindtap="goAddOrder">记一笔 →</text>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+/* 订单详情 */
+.detail-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { font-size: 14px; color: #94A3B8; }
+.detail-value { font-size: 14px; color: #475569; text-align: right; max-width: 60%; }
+.detail-value.price { font-size: 22px; font-weight: 700; color: #475569; }
+.actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.actions .btn-outline { width: 100%; }

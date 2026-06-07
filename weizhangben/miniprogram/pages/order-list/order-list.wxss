@@ -1,0 +1,72 @@
+/* 顶栏 */
+.top-row { display: flex; align-items: center; margin-bottom: 12px; }
+
+/* 管理按钮 */
+.manage-btn {
+  flex-shrink: 0; padding: 8px 14px; border-radius: 20px;
+  font-size: 13px; color: #60A5FA; border: 1px solid #60A5FA;
+  background: #FFFFFF; text-align: center;
+}
+.manage-btn.active { background: #60A5FA; color: #FFFFFF; }
+
+/* 全选栏 */
+.select-all-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; margin-bottom: 8px;
+  background: #FFFFFF; border-radius: 12px; border: 1px solid #E2E8F0;
+}
+.select-all-left { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #475569; }
+
+/* 复选框 */
+.checkbox {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid #CBD5E1; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #FFFFFF; background: #FFFFFF;
+}
+.checkbox.checked { background: #60A5FA; border-color: #60A5FA; }
+
+/* 已选计数 */
+.select-count { font-size: 13px; color: #60A5FA; font-weight: 500; }
+
+/* 订单项 — 多选模式 */
+.order-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.order-item.selectable { cursor: default; }
+.order-body { flex: 1; min-width: 0; }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.order-product { font-size: 16px; font-weight: 600; color: #475569; }
+.order-amount { font-size: 18px; font-weight: 700; color: #475569; }
+.order-info { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #94A3B8; }
+.order-date { font-size: 12px; color: #94A3B8; }
+.order-footer { margin-top: 6px; }
+
+/* 底部批量操作栏 */
+.batch-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #FFFFFF; border-top: 1px solid #E2E8F0;
+  padding: 12px 16px; padding-bottom: 32px;
+  display: flex; gap: 12px; z-index: 200;
+}
+.batch-btn {
+  flex: 1; padding: 12px 0; border-radius: 10px;
+  font-size: 15px; font-weight: 600; text-align: center;
+  border: none; line-height: 1.4;
+}
+.batch-btn.pending { background: #D97706; color: #FFFFFF; }
+.batch-btn.pending::after { border: none; }
+.batch-btn.shipped { background: #4F46E5; color: #FFFFFF; }
+.batch-btn.shipped::after { border: none; }
+.batch-btn.completed { background: #059669; color: #FFFFFF; }
+.batch-btn.completed::after { border: none; }
+
+/* FAB */
+.fab {
+  position: fixed; bottom: 80px; right: 24px;
+  width: 52px; height: 52px;
+  background: #60A5FA; border-radius: 50%;
+  color: #FFFFFF; font-size: 28px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.25);
+  z-index: 100; transition: opacity 0.2s;
+}
+.fab-hidden { opacity: 0; pointer-events: none; }

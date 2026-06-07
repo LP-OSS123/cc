@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微账本 — UI 设计预览</title>
+<style>
+/* ===== Design Tokens ===== */
+:root {
+  --primary: #60A5FA;
+  --primary-hover: #3B82F6;
+  --primary-light: #DBEAFE;
+  --primary-bg: #EFF6FF;
+  --primary-border: #BFDBFE;
+  --primary-text: #1E40AF;
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #475569;
+  --text-sec: #94A3B8;
+  --text-hint: #64748B;
+  --pending: #D97706; --pending-bg: #FFFBEB;
+  --shipped: #4F46E5; --shipped-bg: #EEF2FF;
+  --completed: #059669; --completed-bg: #ECFDF5;
+  --warning: #B45309; --warning-bg: #FFFBEB; --warning-border: #FCD34D;
+  --danger: #B91C1C; --danger-bg: #FEF2F2; --danger-border: #FECACA;
+  --radius-sm: 10px; --radius-md: 12px; --radius-lg: 16px;
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font); background: #E2E8F0; display: flex; justify-content: center; padding: 20px; }
+
+/* ===== Layout ===== */
+.wrapper { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; max-width: 1400px; }
+
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.phone-label { font-size: 12px; color: #94A3B8; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* ===== Phone Frame ===== */
+.phone {
+  width: 375px; height: 700px;
+  background: var(--bg);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 2px #1E293B;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+
+/* Status Bar */
+.status-bar {
+  height: 30px; background: var(--primary);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; color: #fff; font-size: 11px; font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Nav Bar */
+.nav-bar {
+  height: 44px; background: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 16px; font-weight: 600;
+  flex-shrink: 0; position: relative;
+}
+.nav-back { position: absolute; left: 14px; font-size: 20px; opacity: 0.9; }
+
+/* Content */
+.content { flex: 1; overflow-y: auto; padding: 16px; }
+.content::-webkit-scrollbar { width: 0; }
+
+/* Tab Bar */
+.tab-bar {
+  height: 56px; background: #fff; border-top: 1px solid #E2E8F0;
+  display: flex; align-items: center; flex-shrink: 0;
+}
+.tab-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; cursor: pointer;
+}
+.tab-icon { width: 22px; height: 22px; border-radius: 4px; }
+.tab-label { font-size: 10px; color: var(--text-sec); }
+.tab-item.active .tab-label { color: var(--primary); }
+
+/* Home indicator */
+.home-indicator {
+  width: 134px; height: 5px; background: #1E293B; border-radius: 100px;
+  margin: 8px auto;
+}
+
+/* ===== Components ===== */
+.card {
+  background: var(--surface); border-radius: var(--radius-md);
+  padding: 16px; margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Today Banner */
+.today-banner {
+  background: var(--primary-bg); border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg); padding: 24px 12px;
+  margin-bottom: 12px; display: flex;
+}
+.today-item { flex: 1; text-align: center; }
+.today-num { display: block; font-size: 28px; font-weight: 700; color: var(--primary-text); margin-bottom: 4px; }
+.today-label { display: block; font-size: 13px; color: var(--primary); }
+
+/* Month Row */
+.month-row { display: flex; gap: 12px; padding: 16px; }
+.month-item { flex: 1; display: flex; align-items: center; gap: 12px; }
+.month-icon { width: 44px; height: 44px; border-radius: var(--radius-md); }
+.icon-order { background: var(--primary-light); }
+.icon-income { background: #D1FAE5; }
+.month-num { display: block; font-size: 20px; font-weight: 700; color: var(--text); }
+.month-label { display: block; font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+
+/* Add FAB */
+.add-fab {
+  background: var(--primary); border-radius: 14px; padding: 18px;
+  margin-bottom: 12px; display: flex; flex-direction: column; align-items: center;
+  cursor: pointer; transition: background 0.15s;
+}
+.add-fab:hover { background: var(--primary-hover); }
+.add-fab-icon { font-size: 32px; color: #fff; font-weight: 300; line-height: 1; }
+.add-fab-text { font-size: 13px; color: rgba(255,255,255,0.9); margin-top: 6px; }
+
+/* Usage Card */
+.usage-card { text-align: center; padding: 14px 16px; }
+.usage-card.is-pro { background: #EEF2FF; border-color: #C7D2FE; }
+.usage-text { font-size: 13px; color: var(--text-hint); display: block; margin-bottom: 8px; }
+.usage-card.is-pro .usage-text { color: #4338CA; }
+
+/* Progress */
+.progress-bar { width: 100%; height: 5px; background: #E2E8F0; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.3s; }
+
+/* Banners */
+.warning-banner {
+  background: var(--warning-bg); border: 1px solid var(--warning-border);
+  border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px;
+  text-align: center; font-size: 13px; color: var(--warning); font-weight: 500;
+}
+.danger-banner {
+  background: var(--danger-bg); border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 12px;
+  text-align: center; font-size: 13px; color: var(--danger); font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary); color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 14px 24px;
+  font-size: 15px; font-weight: 600; text-align: center;
+  cursor: pointer; width: 100%; display: block;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline {
+  background: #fff; color: var(--primary); border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm); padding: 14px 24px;
+  font-size: 15px; font-weight: 500; text-align: center;
+  cursor: pointer; width: 100%; display: block; margin-bottom: 10px;
+}
+.btn-danger {
+  background: #EF4444; color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 14px 24px;
+  font-size: 15px; font-weight: 600; text-align: center;
+  cursor: pointer; width: 100%; display: block;
+}
+
+/* Status Tags */
+.tag-pending  { color: var(--pending); background: var(--pending-bg); padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.tag-shipped  { color: var(--shipped); background: var(--shipped-bg); padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.tag-completed { color: var(--completed); background: var(--completed-bg); padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+
+/* Input */
+.input-field {
+  width: 100%; height: 46px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 14px; background: #F8FAFC; color: var(--text);
+  font-family: var(--font);
+}
+.input-field:focus { border-color: var(--primary); background: #fff; outline: none; }
+.input-label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--text-hint); font-weight: 500; }
+.form-group { margin-bottom: 16px; }
+
+/* Search */
+.search-bar { margin-bottom: 12px; }
+.search-bar .input-field { background: #fff; height: 42px; border-radius: 21px; padding: 0 18px; font-size: 13px; }
+
+/* Filter Tabs */
+.filter-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; white-space: nowrap; }
+.filter-tab {
+  padding: 7px 18px; background: #fff; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 13px; color: var(--text-hint);
+  cursor: pointer; flex-shrink: 0; transition: all 0.15s;
+}
+.filter-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* FAB Circle */
+.fab-circle {
+  position: absolute; bottom: 24px; right: 24px;
+  width: 52px; height: 52px; background: var(--primary);
+  border-radius: 50%; color: #fff; font-size: 28px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.25); cursor: pointer;
+}
+
+/* Empty State */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-sec); }
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state .empty-text { font-size: 14px; }
+.empty-state .empty-link { margin-top: 8px; color: var(--primary); font-size: 14px; cursor: pointer; }
+
+/* Order Items */
+.order-item { padding: 14px 16px; position: relative; }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.order-product { font-size: 16px; font-weight: 600; color: var(--text); }
+.order-amount { font-size: 18px; font-weight: 700; color: var(--text); }
+.order-info { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-sec); }
+.order-date { font-size: 12px; color: var(--text-sec); }
+.order-footer { margin-top: 6px; }
+
+/* Customer Items */
+.customer-item { display: flex; align-items: center; }
+.customer-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light);
+  color: var(--primary); font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 12px; flex-shrink: 0;
+}
+.customer-body { flex: 1; }
+.customer-name { display: block; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.customer-meta { display: block; font-size: 12px; color: var(--text-sec); }
+.customer-arrow { font-size: 20px; color: #CBD5E1; margin-left: 8px; }
+
+/* Detail Rows */
+.detail-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { font-size: 14px; color: var(--text-sec); }
+.detail-value { font-size: 14px; color: var(--text); text-align: right; max-width: 60%; }
+.detail-value.price { font-size: 22px; font-weight: 700; color: var(--text); }
+
+/* Plan Card */
+.plan-card { background: var(--primary); color: #fff; text-align: center; padding: 24px 16px; }
+.plan-card.pro { background: var(--text); }
+.plan-title { display: block; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.plan-desc { display: block; font-size: 14px; opacity: 0.85; margin-bottom: 4px; }
+
+/* Stats Header */
+.stats-header {
+  background: var(--primary-bg); border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg); padding: 24px 8px; margin-bottom: 16px;
+  display: flex; align-items: center;
+}
+.stats-header-item { flex: 1; text-align: center; }
+.stats-header-num { display: block; font-size: 22px; font-weight: 700; color: var(--primary-text); margin-bottom: 4px; }
+.stats-header-label { display: block; font-size: 12px; color: var(--primary); }
+.stats-header-divider { width: 1px; height: 36px; background: var(--primary-border); }
+
+/* Picker Row */
+.picker-row {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px 18px; margin-bottom: 14px; display: flex;
+  align-items: center; justify-content: space-between; cursor: pointer;
+}
+.picker-label { font-size: 14px; color: var(--text); }
+.picker-text { font-size: 15px; font-weight: 600; color: var(--primary); }
+.picker-arrow { font-size: 10px; color: var(--primary); margin-left: 8px; }
+
+/* Chart */
+.chart-card { padding: 20px 16px; }
+.chart-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+.chart-title::before { content: '▎'; color: var(--primary); margin-right: 6px; }
+.bar-chart { display: flex; align-items: flex-end; height: 130px; gap: 3px; }
+.bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar-fill { width: 100%; max-width: 16px; border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar-label { font-size: 10px; color: var(--text-sec); margin-top: 6px; }
+
+.status-bars { display: flex; flex-direction: column; gap: 14px; }
+.status-row { display: flex; align-items: center; gap: 10px; }
+.status-name { font-size: 13px; color: var(--text-hint); width: 50px; }
+.status-bar-track { flex: 1; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.status-bar-fill { height: 100%; border-radius: 5px; min-width: 2px; }
+.status-count { font-size: 13px; color: var(--text); font-weight: 600; width: 28px; text-align: right; }
+
+/* Upgrade Section */
+.upgrade-section { text-align: center; padding: 8px 0; }
+.upgrade-title { display: block; font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.upgrade-price { display: block; font-size: 28px; font-weight: 700; color: #EF4444; margin-bottom: 4px; }
+.upgrade-feature { display: block; font-size: 13px; color: var(--text-sec); margin-bottom: 12px; }
+.btn-upgrade { width: 100%; background: var(--primary); color: #fff; border-radius: var(--radius-sm); padding: 14px 0; font-size: 16px; border: none; cursor: pointer; }
+
+/* Info List */
+.info-list { padding: 0; }
+.info-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #F1F5F9; font-size: 14px; }
+.info-item:last-child { border-bottom: none; }
+.info-value { color: var(--text-sec); font-size: 13px; }
+
+/* Section Title */
+.section-title { font-size: 14px; font-weight: 600; color: var(--text); margin: 20px 0 12px; padding: 0 4px; }
+.section-title::before { content: '▎'; color: var(--primary); margin-right: 6px; }
+
+/* Modal Overlay */
+.modal-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45); display: flex;
+  align-items: center; justify-content: center; z-index: 100;
+}
+.modal-card {
+  width: 300px; background: #fff; border-radius: var(--radius-lg);
+  padding: 28px 24px 20px; text-align: center;
+}
+.modal-title { display: block; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.modal-content { display: block; font-size: 13px; color: var(--text-sec); margin-bottom: 16px; }
+.modal-wechat-row { display: flex; align-items: center; justify-content: space-between; background: #F1F5F9; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.modal-wechat { font-size: 14px; color: var(--text); }
+.modal-copy-btn { background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: 6px 16px; font-size: 13px; cursor: pointer; }
+.modal-close-btn { width: 100%; background: #F1F5F9; color: var(--text-hint); border: none; border-radius: 8px; padding: 10px 0; font-size: 14px; cursor: pointer; }
+
+/* Customer Detail */
+.customer-card-detail { text-align: center; padding: 24px 16px; }
+.customer-avatar-lg {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--primary-light);
+  color: var(--primary); font-size: 28px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+}
+.customer-name-lg { display: block; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.customer-phone { display: block; font-size: 13px; color: var(--text-sec); margin-bottom: 16px; }
+.customer-stats { display: flex; justify-content: center; gap: 40px; }
+.cust-stat-item { text-align: center; }
+.cust-stat-num { display: block; font-size: 20px; font-weight: 700; color: var(--text); }
+.cust-stat-label { display: block; font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+
+/* Time */
+.time-row { text-align: center; margin-bottom: 12px; }
+.time-text { font-size: 15px; color: var(--text-sec); font-weight: 500; }
+
+/* Admin */
+.result-text { display: block; text-align: center; margin-top: 12px; font-size: 14px; }
+.result-ok { color: #059669; }
+.result-err { color: #EF4444; }
+
+/* Section header in admin */
+.admin-section-title { display: block; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+
+/* Tabs for switching */
+.view-tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+.view-tab {
+  padding: 6px 14px; border-radius: 6px; font-size: 12px;
+  cursor: pointer; border: 1px solid #CBD5E1; color: var(--text-hint);
+  background: #fff; transition: all 0.15s;
+}
+.view-tab:hover, .view-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ===== Specific Tab Icon Styles ===== */
+.tab-icon-home { background: var(--primary-light); }
+.tab-icon-stats { background: var(--primary-light); }
+.tab-icon-order { background: var(--primary-light); }
+.tab-icon-customer { background: var(--primary-light); }
+.tab-icon-mine { background: var(--primary-light); }
+.tab-item.active .tab-icon-home { background: var(--primary); }
+.tab-item.active .tab-icon-stats { background: var(--primary); }
+.tab-item.active .tab-icon-order { background: var(--primary); }
+.tab-item.active .tab-icon-customer { background: var(--primary); }
+.tab-item.active .tab-icon-mine { background: var(--primary); }
+
+/* Responsive */
+@media (max-width: 800px) {
+  .wrapper { flex-direction: column; align-items: center; }
+  .phone { width: 340px; height: 650px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- ==================== 1. 首页 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">Tab 1 — 首页（已用 45/50 预警态）</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">微账本</div>
+    <div class="content">
+      <!-- Today -->
+      <div class="today-banner">
+        <div class="today-item"><span class="today-num">8</span><span class="today-label">今日订单</span></div>
+        <div class="today-item"><span class="today-num">¥326.50</span><span class="today-label">今日收入</span></div>
+      </div>
+      <!-- Month -->
+      <div class="card month-row">
+        <div class="month-item">
+          <div class="month-icon icon-order"></div>
+          <div><span class="month-num">47</span><span class="month-label">本月订单</span></div>
+        </div>
+        <div class="month-item">
+          <div class="month-icon icon-income"></div>
+          <div><span class="month-num">¥3,820</span><span class="month-label">本月收入</span></div>
+        </div>
+      </div>
+      <!-- Quick Add -->
+      <div class="add-fab"><span class="add-fab-icon">+</span><span class="add-fab-text">记一笔</span></div>
+      <!-- Warning -->
+      <div class="warning-banner">已用 45/50 条，即将达到免费版上限，建议升级</div>
+      <!-- Usage -->
+      <div class="card usage-card">
+        <span class="usage-text">免费版 · 已用 45/50 条</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item active"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2. 统计页 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">Tab 2 — 统计（6 月数据）</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">微账本</div>
+    <div class="content">
+      <!-- Month Picker -->
+      <div class="picker-row">
+        <span class="picker-label">统计月份</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span class="picker-text">2026 年 6 月</span>
+          <span class="picker-arrow">▼</span>
+        </span>
+      </div>
+      <!-- Month Overview -->
+      <div class="stats-header">
+        <div class="stats-header-item"><span class="stats-header-num">¥3,820</span><span class="stats-header-label">当月收入</span></div>
+        <div class="stats-header-divider"></div>
+        <div class="stats-header-item"><span class="stats-header-num">47</span><span class="stats-header-label">当月订单</span></div>
+        <div class="stats-header-divider"></div>
+        <div class="stats-header-item"><span class="stats-header-num">¥637</span><span class="stats-header-label">日均收入</span></div>
+      </div>
+      <!-- Daily Bar Chart -->
+      <div class="card chart-card">
+        <span class="chart-title">每日收入</span>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill" style="height:60%;background:#60A5FA"></div><span class="bar-label">1</span></div>
+          <div class="bar-item"><div class="bar-fill" style="height:85%;background:#60A5FA"></div><span class="bar-label">2</span></div>
+          <div class="bar-item"><div class="bar-fill" style="height:40%;background:#60A5FA"></div><span class="bar-label">3</span></div>
+          <div class="bar-item"><div class="bar-fill" style="height:95%;background:#60A5FA"></div><span class="bar-label">4</span></div>
+          <div class="bar-item"><div class="bar-fill" style="height:30%;background:#60A5FA"></div><span class="bar-label">5</span></div>
+          <div class="bar-item"><div class="bar-fill" style="height:70%;background:#60A5FA"></div><span class="bar-label">6</span></div>
+        </div>
+      </div>
+      <!-- Status Distribution -->
+      <div class="card chart-card">
+        <span class="chart-title">订单状态分布</span>
+        <div class="status-bars">
+          <div class="status-row">
+            <span class="status-name">待发货</span>
+            <div class="status-bar-track"><div class="status-bar-fill" style="width:34%;background:#D97706"></div></div>
+            <span class="status-count">16</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name">已发货</span>
+            <div class="status-bar-track"><div class="status-bar-fill" style="width:51%;background:#4F46E5"></div></div>
+            <span class="status-count">24</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name">已完成</span>
+            <div class="status-bar-track"><div class="status-bar-fill" style="width:15%;background:#059669"></div></div>
+            <span class="status-count">7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. 订单列表 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">Tab 3 — 订单列表（筛选 + FAB）</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">订单</div>
+    <div class="content">
+      <div class="search-bar"><input class="input-field" placeholder="搜索商品或客户名..." /></div>
+      <div class="filter-tabs">
+        <div class="filter-tab active">全部</div>
+        <div class="filter-tab">待发货</div>
+        <div class="filter-tab">已发货</div>
+        <div class="filter-tab">已完成</div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">纯棉T恤 M码</span><span class="order-amount">¥89.00</span></div>
+        <div class="order-info"><span class="order-customer">张姐</span><span class="tag-pending">待发货</span></div>
+        <div class="order-footer"><span class="order-date">2026-06-06</span></div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">水果礼盒 大号</span><span class="order-amount">¥188.00</span></div>
+        <div class="order-info"><span class="order-customer">李明</span><span class="tag-shipped">已发货</span></div>
+        <div class="order-footer"><span class="order-date">2026-06-05</span></div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">手工皂 薰衣草</span><span class="order-amount">¥36.50</span></div>
+        <div class="order-info"><span class="order-customer">王芳</span><span class="tag-completed">已完成</span></div>
+        <div class="order-footer"><span class="order-date">2026-06-04</span></div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">坚果大礼包</span><span class="order-amount">¥128.00</span></div>
+        <div class="order-info"><span class="order-customer">赵老板</span><span class="tag-pending">待发货</span></div>
+        <div class="order-footer"><span class="order-date">2026-06-04</span></div>
+      </div>
+      <div class="fab-circle">+</div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 4. 客户列表 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">Tab 4 — 客户列表</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">客户</div>
+    <div class="content">
+      <div class="search-bar"><input class="input-field" placeholder="搜索客户姓名..." /></div>
+      <div class="card customer-item" style="display:flex">
+        <div class="customer-avatar">张</div>
+        <div class="customer-body"><span class="customer-name">张姐</span><span class="customer-meta">12 笔订单 · 累计 ¥1,250.00</span></div>
+        <span class="customer-arrow">›</span>
+      </div>
+      <div class="card customer-item" style="display:flex">
+        <div class="customer-avatar">李</div>
+        <div class="customer-body"><span class="customer-name">李明</span><span class="customer-meta">8 笔订单 · 累计 ¥860.00</span></div>
+        <span class="customer-arrow">›</span>
+      </div>
+      <div class="card customer-item" style="display:flex">
+        <div class="customer-avatar">王</div>
+        <div class="customer-body"><span class="customer-name">王芳</span><span class="customer-meta">15 笔订单 · 累计 ¥2,340.00</span></div>
+        <span class="customer-arrow">›</span>
+      </div>
+      <div class="card customer-item" style="display:flex">
+        <div class="customer-avatar">赵</div>
+        <div class="customer-body"><span class="customer-name">赵老板</span><span class="customer-meta">5 笔订单 · 累计 ¥640.00</span></div>
+        <span class="customer-arrow">›</span>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 5. 我的 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">Tab 5 — 我的（免费版 + 升费入口）</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">我的</div>
+    <div class="content">
+      <div class="card plan-card">
+        <span class="plan-title">免费版</span>
+        <span class="plan-desc">已记录 45/50 条订单</span>
+        <div class="progress-bar" style="background:rgba(255,255,255,0.3);margin-top:12px;"><div class="progress-fill" style="width:90%;background:#fff"></div></div>
+      </div>
+      <div class="warning-banner">已用 45/50 条，即将达到免费版上限，建议升级</div>
+      <div class="card">
+        <div class="upgrade-section">
+          <span class="upgrade-title">升级专业版</span>
+          <span class="upgrade-price">¥9.9/月</span>
+          <span class="upgrade-feature">解锁无限订单记录</span>
+          <button class="btn-upgrade">立即升级</button>
+        </div>
+      </div>
+      <div class="card info-list">
+        <div class="info-item"><span>版本</span><span class="info-value">V1.0</span></div>
+        <div class="info-item"><span>客服微信</span><span class="info-value">13875945401</span></div>
+        <div class="info-item"><span>我的ID</span><span class="info-value">oABC123def...</span></div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 6. 订单详情 + 弹窗 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">订单详情 + 升级弹窗</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar"><span class="nav-back">←</span>订单详情</div>
+    <div class="content">
+      <div class="card">
+        <div class="detail-row"><span class="detail-label">商品名称</span><span class="detail-value">纯棉T恤 M码</span></div>
+        <div class="detail-row"><span class="detail-label">金额</span><span class="detail-value price">¥89.00</span></div>
+        <div class="detail-row"><span class="detail-label">数量</span><span class="detail-value">2</span></div>
+        <div class="detail-row"><span class="detail-label">客户</span><span class="detail-value">张姐</span></div>
+        <div class="detail-row"><span class="detail-label">电话</span><span class="detail-value">138****6789</span></div>
+        <div class="detail-row"><span class="detail-label">状态</span><span class="tag-pending">待发货</span></div>
+        <div class="detail-row"><span class="detail-label">备注</span><span class="detail-value">白色 M码 两件</span></div>
+        <div class="detail-row"><span class="detail-label">创建时间</span><span class="detail-value">2026-06-06 14:30</span></div>
+      </div>
+      <button class="btn-outline">标记已发货</button>
+      <button class="btn-outline">编辑订单</button>
+
+      <!-- Upgrade Modal -->
+      <div class="modal-overlay">
+        <div class="modal-card">
+          <span class="modal-title">升级专业版</span>
+          <span class="modal-content">添加客服微信完成支付后开通</span>
+          <div class="modal-wechat-row">
+            <span class="modal-wechat">微信号：13875945401</span>
+            <button class="modal-copy-btn">复制</button>
+          </div>
+          <button class="modal-close-btn">关闭</button>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar" style="opacity:0;pointer-events:none">
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 7. 客户详情 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">客户详情</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar"><span class="nav-back">←</span>客户详情</div>
+    <div class="content">
+      <div class="card customer-card-detail">
+        <div class="customer-avatar-lg">张</div>
+        <span class="customer-name-lg">张姐</span>
+        <span class="customer-phone">138****6789</span>
+        <div class="customer-stats">
+          <div class="cust-stat-item"><span class="cust-stat-num">12</span><span class="cust-stat-label">累计订单</span></div>
+          <div class="cust-stat-item"><span class="cust-stat-num">¥1,250</span><span class="cust-stat-label">累计消费</span></div>
+        </div>
+      </div>
+      <div class="section-title">历史订单</div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">纯棉T恤 M码</span><span class="order-amount">¥89.00</span></div>
+        <div class="order-info"><span>2026-06-06</span><span class="tag-pending">待发货</span></div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">牛仔裤 蓝色</span><span class="order-amount">¥159.00</span></div>
+        <div class="order-info"><span>2026-06-02</span><span class="tag-completed">已完成</span></div>
+      </div>
+      <div class="card order-item">
+        <div class="order-header"><span class="order-product">帆布包</span><span class="order-amount">¥45.00</span></div>
+        <div class="order-info"><span>2026-05-28</span><span class="tag-completed">已完成</span></div>
+      </div>
+    </div>
+    <div class="tab-bar" style="opacity:0;pointer-events:none">
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 8. 管理后台 + 专业版 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">管理后台 + 专业版到期提醒</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">管理后台</div>
+    <div class="content">
+      <div class="card">
+        <span class="admin-section-title">开通专业版</span>
+        <div class="form-group"><span class="input-label">管理员密码</span><input class="input-field" type="password" placeholder="请输入密码" /></div>
+        <div class="form-group"><span class="input-label">用户ID（完整openid）</span><input class="input-field" placeholder="用户发来的ID" /></div>
+        <div class="form-group"><span class="input-label">开通天数</span><input class="input-field" type="number" placeholder="30" value="30" /></div>
+        <button class="btn-primary">确认开通</button>
+      </div>
+      <div class="card">
+        <span class="admin-section-title">重置用户数据</span>
+        <div class="form-group"><span class="input-label">管理员密码</span><input class="input-field" type="password" placeholder="请输入密码" /></div>
+        <div class="form-group"><span class="input-label">用户ID（完整openid）</span><input class="input-field" placeholder="要重置的用户ID" /></div>
+        <button class="btn-danger">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro with expire warning -->
+  <div class="phone" style="position:relative;margin-top:16px;">
+    <div class="phone-label" style="margin-bottom:4px;">我的 — 专业版 + 到期提醒</div>
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">我的</div>
+    <div class="content">
+      <div class="danger-banner">专业版将于 2026-06-09 到期（剩 3 天），请及时续费</div>
+      <div class="card plan-card pro">
+        <span class="plan-title">专业版</span>
+        <span class="plan-desc">无限订单 · 剩余 3 天</span>
+      </div>
+      <div class="card">
+        <div class="upgrade-section">
+          <span class="upgrade-title" style="color:#60A5FA;">已激活专业版</span>
+          <span class="upgrade-feature">到期时间：2026-06-09</span>
+        </div>
+      </div>
+      <div class="card info-list">
+        <div class="info-item"><span>版本</span><span class="info-value">V1.0</span></div>
+        <div class="info-item"><span>客服微信</span><span class="info-value">13875945401</span></div>
+        <div class="info-item"><span>我的ID</span><span class="info-value">oABC123def...</span></div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 9. 空状态合集 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">空状态示例</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">订单</div>
+    <div class="content">
+      <div class="search-bar"><input class="input-field" placeholder="搜索商品或客户名..." /></div>
+      <div class="filter-tabs">
+        <div class="filter-tab active">全部</div>
+        <div class="filter-tab">待发货</div>
+        <div class="filter-tab">已发货</div>
+        <div class="filter-tab">已完成</div>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <span class="empty-text">暂无订单</span>
+        <span class="empty-link">去记一笔 →</span>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item active"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+
+  <div class="phone" style="position:relative;margin-top:16px;">
+    <div class="phone-label" style="margin-bottom:4px;">首页 — 全新用户</div>
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">微账本</div>
+    <div class="content">
+      <div class="today-banner">
+        <div class="today-item"><span class="today-num">0</span><span class="today-label">今日订单</span></div>
+        <div class="today-item"><span class="today-num">¥0.00</span><span class="today-label">今日收入</span></div>
+      </div>
+      <div class="card month-row">
+        <div class="month-item">
+          <div class="month-icon icon-order"></div>
+          <div><span class="month-num">0</span><span class="month-label">本月订单</span></div>
+        </div>
+        <div class="month-item">
+          <div class="month-icon icon-income"></div>
+          <div><span class="month-num">¥0.00</span><span class="month-label">本月收入</span></div>
+        </div>
+      </div>
+      <div class="add-fab"><span class="add-fab-icon">+</span><span class="add-fab-text">记一笔</span></div>
+      <div class="card usage-card">
+        <span class="usage-text">免费版 · 已用 0/50 条</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item active"><div class="tab-icon tab-icon-home"></div><span class="tab-label">首页</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-stats"></div><span class="tab-label">统计</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-order"></div><span class="tab-label">订单</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-customer"></div><span class="tab-label">客户</span></div>
+      <div class="tab-item"><div class="tab-icon tab-icon-mine"></div><span class="tab-label">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 10. 新增订单 ==================== -->
+<div class="phone-col">
+  <div class="phone-label">新增 / 编辑订单</div>
+  <div class="phone" style="position:relative">
+    <div class="status-bar"><span>12:30</span><span>100%</span></div>
+    <div class="nav-bar">记一笔</div>
+    <div class="content">
+      <div class="card">
+        <div class="time-row"><span class="time-text">2026-06-06 12:30</span></div>
+        <div class="form-group"><span class="input-label">商品名称 *</span><input class="input-field" placeholder="例如：纯棉T恤 M码" value="纯棉T恤 M码" /></div>
+        <div class="form-group"><span class="input-label">金额（元）*</span><input class="input-field" type="number" placeholder="0.00" value="89" /></div>
+        <div class="form-group"><span class="input-label">客户姓名 *</span><input class="input-field" placeholder="客户名字或昵称" value="张姐" /></div>
+        <div class="form-group"><span class="input-label">客户电话（选填）</span><input class="input-field" type="tel" placeholder="方便联系客户" /></div>
+        <div class="form-group"><span class="input-label">数量</span><input class="input-field" type="number" placeholder="1" value="2" /></div>
+        <div class="form-group"><span class="input-label">备注（选填）</span><textarea class="input-field" placeholder="尺码、颜色、地址等..." style="height:80px;">白色 M码 两件</textarea></div>
+      </div>
+      <button class="btn-primary">保存订单</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

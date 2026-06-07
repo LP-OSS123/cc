@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- 顶栏：搜索 + 管理模式切换 -->
+  <view class="top-row">
+    <view class="search-bar" style="flex:1;margin-bottom:0;margin-right:8px;">
+      <input class="input-field" placeholder="搜索商品或客户名..." value="{{keyword}}" bindinput="onSearch" />
+    </view>
+    <view class="manage-btn {{selectMode ? 'active' : ''}}" bindtap="toggleSelectMode">
+      <text>{{selectMode ? '取消' : '管理'}}</text>
+    </view>
+  </view>
+
+  <view class="filter-tabs">
+    <view class="filter-tab {{activeStatus === 'all' ? 'active' : ''}}" bindtap="onFilter" data-status="all">全部</view>
+    <view class="filter-tab {{activeStatus === 'pending' ? 'active' : ''}}" bindtap="onFilter" data-status="pending">待发货</view>
+    <view class="filter-tab {{activeStatus === 'shipped' ? 'active' : ''}}" bindtap="onFilter" data-status="shipped">已发货</view>
+    <view class="filter-tab {{activeStatus === 'completed' ? 'active' : ''}}" bindtap="onFilter" data-status="completed">已完成</view>
+  </view>
+
+  <!-- 多选模式：全选栏 -->
+  <view class="select-all-bar" wx:if="{{selectMode && orders.length > 0}}">
+    <view class="select-all-left" bindtap="onSelectAll">
+      <view class="checkbox {{selectedIds.length === orders.length ? 'checked' : ''}}">✓</view>
+      <text>全选</text>
+    </view>
+    <text class="select-count">已选 {{selectedIds.length}} 条</text>
+  </view>
+
+  <!-- 订单列表 -->
+  <view wx:if="{{orders.length > 0}}" style="padding-bottom: {{selectMode && selectedIds.length > 0 ? '80' : '0'}}px;">
+    <view class="card order-item {{selectMode ? 'selectable' : ''}}" wx:for="{{orders}}" wx:key="_id" bindtap="{{selectMode ? 'onSelectOrder' : 'goDetail'}}" data-id="{{item._id}}">
+      <view class="checkbox {{selectMode && selectedMap[item._id] ? 'checked' : ''}}" wx:if="{{selectMode}}">✓</view>
+      <view class="order-body">
+        <view class="order-header">
+          <text class="order-product">{{item.productName}}</text>
+          <text class="order-amount">¥{{item.amount}}</text>
+        </view>
+        <view class="order-info">
+          <text class="order-customer">{{item.customerName}}</text>
+          <text class="tag-{{item.status}}">{{statusMap[item.status]}}</text>
+        </view>
+        <view class="order-footer">
+          <text class="order-date">{{item.createdAtStr}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text>暂无订单</text>
+    <text class="empty-link" bindtap="goAddOrder">去记一笔 →</text>
+  </view>
+
+  <!-- 底部批量操作栏 -->
+  <view class="batch-bar" wx:if="{{selectMode && selectedIds.length > 0}}">
+    <button class="batch-btn pending" bindtap="batchMarkAs" data-status="pending">待发货</button>
+    <button class="batch-btn shipped" bindtap="batchMarkAs" data-status="shipped">已发货</button>
+    <button class="batch-btn completed" bindtap="batchMarkAs" data-status="completed">已完成</button>
+  </view>
+
+  <!-- 可拖动 FAB -->
+  <view
+    class="fab {{selectMode ? 'fab-hidden' : ''}}"
+    style="right: {{24 - fabX}}px; bottom: {{80 - fabY}}px;"
+    bindtouchstart="onFabTouchStart"
+    bindtouchmove="onFabTouchMove"
+    bindtouchend="onFabTouchEnd"
+  >+</view>
+</view>
