@@ -13,7 +13,8 @@ Page({
     showModal: false,
     reviewMode: config.REVIEW_MODE,
     expireWarning: false,
-    showLimitWarning: false
+    showLimitWarning: false,
+    serviceWechat: config.SERVICE_WECHAT
   },
 
   onShow: function () {
@@ -50,6 +51,7 @@ Page({
         remainDays: remainDays,
         expireDate: expireDate,
         reviewMode: config.REVIEW_MODE,
+        serviceWechat: config.SERVICE_WECHAT,
         expireWarning: expireWarning,
         showLimitWarning: showLimitWarning
       });
@@ -73,14 +75,14 @@ Page({
         });
       },
       fail: function () {
-        wx.showToast({ title: '请先部署云函数', icon: 'none' });
+        wx.showToast({ title: '获取失败，请稍后再试', icon: 'none' });
       }
     });
   },
 
   copyWechat: function () {
     wx.setClipboardData({
-      data: '13875945401',
+      data: config.SERVICE_WECHAT,
       success: function () {
         wx.showToast({ title: '微信号已复制', icon: 'success' });
       }
@@ -98,7 +100,7 @@ Page({
 
   doCopyWechat: function () {
     wx.setClipboardData({
-      data: '13875945401',
+      data: config.SERVICE_WECHAT,
       success: function () {
         wx.showToast({ title: '微信号已复制', icon: 'success' });
       }
@@ -107,5 +109,13 @@ Page({
 
   goAdmin: function () {
     wx.navigateTo({ url: '/pages/admin/admin' });
+  },
+
+  goPrivacy: function () {
+    wx.navigateTo({ url: '/pages/privacy/privacy' });
+  },
+
+  goAgreement: function () {
+    wx.navigateTo({ url: '/pages/agreement/agreement' });
   }
 });

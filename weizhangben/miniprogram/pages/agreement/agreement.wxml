@@ -1,0 +1,69 @@
+<view class="agreement-container">
+  <view class="card">
+    <text class="agreement-date">更新日期：2026 年 6 月 13 日</text>
+    <text class="agreement-date">生效日期：2026 年 6 月 13 日</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">一、服务说明</text>
+    <text class="section-text">微账本（以下简称"本小程序"）是一款轻量级的订单管理和客户管理工具，旨在帮助微商、实体店主、团长等用户高效记录和管理订单信息。</text>
+    <text class="section-text" style="margin-top:8px;">本小程序提供免费版和专业版两种服务方案。免费版提供基础的订单记录功能，专业版提供更多的记录容量。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">二、用户注册与使用</text>
+    <view class="info-list">
+      <text class="list-item">1. 您通过微信授权登录后即可使用本小程序，无需额外注册账号。</text>
+      <text class="list-item">2. 您应当对您账号下发生的所有行为（包括但不限于创建订单、管理客户信息等）负责。</text>
+      <text class="list-item">3. 您在使用本小程序时应遵守中华人民共和国相关法律法规，不得利用本小程序从事任何违法违规活动。</text>
+      <text class="list-item">4. 您应妥善保管您的微信账号，如因账号被盗用导致的损失，由您自行承担。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">三、服务变更与中断</text>
+    <view class="info-list">
+      <text class="list-item">1. 因系统维护、升级或第三方原因（如微信平台、云服务提供商）导致的服务中断，我们会尽力提前通知，但不承担由此造成的损失。</text>
+      <text class="list-item">2. 我们保留在不事先通知的情况下对服务内容进行修改、暂停或终止部分或全部服务的权利。</text>
+      <text class="list-item">3. 如因不可抗力（自然灾害、战争、政策变化等）导致服务中断，我们不承担责任。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">四、付费服务</text>
+    <view class="info-list">
+      <text class="list-item">1. 专业版为付费服务，定价为 ¥9.9/月，通过客服人工开通。</text>
+      <text class="list-item">2. 付费服务的具体价格、计费周期和退款政策以购买时的说明为准。</text>
+      <text class="list-item">3. 我们保留根据运营需要调整服务价格的权利，价格调整前已购买的服务不受影响。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">五、知识产权</text>
+    <text class="section-text">本小程序的一切著作权、商标权、专利权、商业秘密等知识产权，均归本小程序开发者所有。未经许可，任何人不得擅自使用、修改、复制、公开传播本小程序的任何内容。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">六、免责声明</text>
+    <view class="info-list">
+      <text class="list-item">1. 本小程序仅提供订单信息记录和管理功能，不参与您与您的客户之间的任何交易。</text>
+      <text class="list-item">2. 您通过本小程序记录的数据，因您自身操作失误导致的丢失或错误，我们不承担责任。建议您定期备份重要数据。</text>
+      <text class="list-item">3. 您应自行确保您输入的信息的准确性和合法性。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">七、协议修改</text>
+    <text class="section-text">我们保留随时修改本协议的权利。修改后的协议将在小程序内公布，并自公布之日起生效。如您不同意修改后的协议，请停止使用本小程序；如您继续使用，则视为接受修改后的协议。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">八、联系方式</text>
+    <text class="section-text">如您对本协议有任何疑问或建议，请联系客服。</text>
+    <view class="contact-block">
+      <text class="contact-item">客服微信：13875945401</text>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

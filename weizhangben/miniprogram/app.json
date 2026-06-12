@@ -8,8 +8,11 @@
     "pages/customer-list/customer-list",
     "pages/customer-detail/customer-detail",
     "pages/mine/mine",
-    "pages/admin/admin"
+    "pages/admin/admin",
+    "pages/privacy/privacy",
+    "pages/agreement/agreement"
   ],
+  "__usePrivacyCheck__": true,
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#60A5FA",

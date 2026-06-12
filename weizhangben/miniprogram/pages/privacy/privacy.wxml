@@ -1,0 +1,71 @@
+<view class="privacy-container">
+  <view class="card">
+    <text class="privacy-date">更新日期：2026 年 6 月 13 日</text>
+    <text class="privacy-date">生效日期：2026 年 6 月 13 日</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">引言</text>
+    <text class="section-text">微账本（以下简称"我们"）深知个人信息对您的重要性，我们将按照法律法规的要求，采取相应的安全保护措施，尽力保护您的个人信息安全。本隐私政策旨在向您说明我们如何收集、使用、存储和保护您的个人信息。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">一、我们收集的信息</text>
+    <text class="section-text">在您使用微账本服务的过程中，我们会收集以下信息：</text>
+    <view class="info-list">
+      <text class="list-item"><text class="bold">微信 OpenID：</text>用于标识您的身份，区分不同用户的数据。OpenID 由微信平台自动生成，我们无法通过 OpenID 反向获取您的微信号、昵称或头像。</text>
+      <text class="list-item"><text class="bold">订单数据：</text>您在小程序内创建和管理的订单信息，包括商品名称、金额、客户姓名、客户电话、数量、状态和备注等。</text>
+      <text class="list-item"><text class="bold">客户信息：</text>您在管理订单过程中添加的客户姓名和联系方式。</text>
+      <text class="list-item"><text class="bold">账户配置：</text>您的套餐类型（免费版/专业版）和使用统计信息。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">二、信息的使用方式</text>
+    <text class="section-text">我们收集的信息仅用于以下目的：</text>
+    <view class="info-list">
+      <text class="list-item">为您提供订单管理和客户管理的核心功能</text>
+      <text class="list-item">统计和展示您的订单数据（仅您本人可见）</text>
+      <text class="list-item">根据您的套餐类型提供相应的服务能力</text>
+      <text class="list-item">改善和优化小程序的功能体验</text>
+    </view>
+    <text class="section-text" style="margin-top:12px;">我们不会将您的信息用于任何其他目的，不会向任何第三方出售、交易或转让您的个人信息。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">三、数据存储与安全</text>
+    <view class="info-list">
+      <text class="list-item">您的数据存储在微信云开发平台（腾讯云），云环境 ID：cloud1-d9g394m8l43f0dfda。</text>
+      <text class="list-item">数据库采用"仅创建者可读写"的权限规则，其他用户无法访问您的数据。</text>
+      <text class="list-item">数据通过 HTTPS 加密传输，确保传输过程中的安全。</text>
+      <text class="list-item">云开发平台由腾讯云提供基础安全保障，包括访问控制、防火墙和入侵检测等。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">四、您的权利</text>
+    <text class="section-text">我们充分尊重您对个人信息的权利：</text>
+    <view class="info-list">
+      <text class="list-item"><text class="bold">查看权：</text>您可以在小程序中随时查看您的所有订单和客户数据。</text>
+      <text class="list-item"><text class="bold">修改权：</text>您可以在小程序中编辑和修改您的订单和客户信息。</text>
+      <text class="list-item"><text class="bold">删除权：</text>您可以在小程序中删除订单和客户记录。如需彻底删除全部数据，请联系客服处理。</text>
+      <text class="list-item"><text class="bold">导出权：</text>如需导出您的数据，请联系客服协助处理。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">五、联系我们</text>
+    <text class="section-text">如果您对本隐私政策或个人信息保护有任何疑问、意见或建议，可以通过以下方式联系我们：</text>
+    <view class="contact-block">
+      <text class="contact-item">客服微信：13875945401</text>
+    </view>
+    <text class="section-text" style="margin-top:8px;">我们将在收到您的反馈后尽快回复，通常不超过 7 个工作日。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">六、政策更新</text>
+    <text class="section-text">我们可能会适时对本隐私政策进行修订。当隐私政策的条款发生变更时，我们会在小程序内以适当的方式向您提示。若您继续使用我们的服务，即表示同意受修订后的隐私政策的约束。</text>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

@@ -15,13 +15,14 @@ Page({
       const res = await db.getOrderById(id);
       this.setData({ order: res.data });
     } catch (err) {
-      console.error('加载失败', err);
+      wx.showToast({ title: '加载失败，请返回重试', icon: 'none' });
     }
   },
 
   async changeStatus(e) {
     var that = this;
     var status = e.currentTarget.dataset.status;
+    if (!that.data.order || !that.data.order._id) return;
     var labelMap = { shipped: '发货', completed: '完成', pending: '回退待发货' };
     var label = labelMap[status];
     var contentMap = {
@@ -34,15 +35,23 @@ Page({
       content: contentMap[status],
       success: async function (res) {
         if (res.confirm) {
-          await db.updateOrderStatus(that.data.order._id, status);
-          wx.showToast({ title: status === 'pending' ? '已回退' : '已标记' + label, icon: 'success', duration: 1000 });
-          setTimeout(function () { wx.navigateBack(); }, 400);
+          try {
+            await db.updateOrderStatus(that.data.order._id, status);
+            wx.showToast({ title: status === 'pending' ? '已回退' : '已标记' + label, icon: 'success', duration: 1000 });
+            setTimeout(function () { wx.navigateBack(); }, 400);
+          } catch (err) {
+            wx.showToast({ title: '操作失败，请重试', icon: 'none' });
+          }
         }
       }
     });
   },
 
   editOrder: function () {
+    if (!this.data.order || !this.data.order._id) {
+      wx.showToast({ title: '订单数据加载中', icon: 'none' });
+      return;
+    }
     wx.navigateTo({ url: '/pages/order-add/order-add?id=' + this.data.order._id });
   },
 

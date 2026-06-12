@@ -35,7 +35,7 @@ Page({
       const showLimitWarning = !isPro && settings.orderCount >= 45;
       this.setData({ todayStats, monthStats, orderCount: settings.orderCount, maxOrders: settings.maxOrders, isPro, usagePercent: Math.round(usagePercent), reviewMode: config.REVIEW_MODE, showLimitWarning: showLimitWarning });
     } catch (err) {
-      console.error('加载失败', err);
+      // 静默处理，保留上次数据
     }
   },
 

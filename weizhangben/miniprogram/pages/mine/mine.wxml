@@ -49,11 +49,19 @@
     </view>
     <view class="info-item" bindlongpress="copyWechat">
       <text>客服微信</text>
-      <text class="info-value">13875945401</text>
+      <text class="info-value">{{serviceWechat}}</text>
     </view>
     <view class="info-item" bindtap="copyId">
       <text>我的ID</text>
       <text class="info-value">{{userId}}</text>
+    </view>
+    <view class="info-item" bindtap="goPrivacy">
+      <text>隐私政策</text>
+      <text class="info-value arrow">›</text>
+    </view>
+    <view class="info-item" bindtap="goAgreement">
+      <text>用户协议</text>
+      <text class="info-value arrow">›</text>
     </view>
   </view>
 </view>
@@ -64,7 +72,7 @@
   <text class="modal-title">升级专业版</text>
   <text class="modal-content">添加客服微信完成支付后开通</text>
   <view class="modal-wechat-row">
-    <text class="modal-wechat">微信号：13875945401</text>
+    <text class="modal-wechat">微信号：{{serviceWechat}}</text>
     <button class="modal-copy-btn" bindtap="doCopyWechat">复制</button>
   </view>
   <button class="modal-close-btn" bindtap="closeUpgrade">关闭</button>

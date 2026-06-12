@@ -19,7 +19,7 @@ Page({
       });
       this.setData({ customers: customers });
     } catch (err) {
-      console.error('加载失败', err);
+      wx.showToast({ title: '加载失败，下拉刷新重试', icon: 'none' });
     }
   },
 

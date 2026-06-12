@@ -37,7 +37,7 @@ Page({
         note: order.note || ''
       });
     } catch (err) {
-      console.error('加载失败', err);
+      wx.showToast({ title: '加载订单失败', icon: 'none' });
     }
   },
 
@@ -50,7 +50,7 @@ Page({
     const { productName, amount, customerName } = this.data;
 
     if (!productName.trim()) { wx.showToast({ title: '请输入商品名称', icon: 'none' }); return; }
-    if (!amount || parseFloat(amount) <= 0) { wx.showToast({ title: '请输入有效金额', icon: 'none' }); return; }
+    if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) <= 0) { wx.showToast({ title: '请输入有效金额', icon: 'none' }); return; }
     if (!customerName.trim()) { wx.showToast({ title: '请输入客户姓名', icon: 'none' }); return; }
 
     if (!this.data.isEdit && !config.REVIEW_MODE) {
@@ -64,7 +64,7 @@ Page({
             var openid = res.result.openid;
             wx.showModal({
               title: '订单数已达上限',
-              content: '免费版最多记录 ' + limit.max + ' 条，当前已有 ' + limit.current + ' 条。\n\n升级请加客服微信 13875945401\n并发送你的用户ID完成开通',
+              content: '免费版最多记录 ' + limit.max + ' 条，当前已有 ' + limit.current + ' 条。\n\n升级请加客服微信 ' + config.SERVICE_WECHAT + '\n并发送你的用户ID完成开通',
               confirmText: '复制ID',
               cancelText: '关闭',
               success: function (modalRes) {
@@ -115,7 +115,6 @@ Page({
       wx.showToast({ title: this.data.isEdit ? '更新成功' : '保存成功', icon: 'success', duration: 1000 });
       setTimeout(function () { wx.navigateBack(); }, 400);
     } catch (err) {
-      console.error('保存失败', err);
       wx.showToast({ title: '保存失败，请重试', icon: 'none' });
     }
     this.setData({ submitting: false });

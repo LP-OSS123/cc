@@ -102,7 +102,7 @@ async function getTodayStats() {
     createdAt: _.gte(today).and(_.lt(tomorrow))
   }).get();
   const orders = res.data;
-  const totalAmount = orders.reduce((sum, o) => sum + o.amount, 0);
+  const totalAmount = orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
   return { count: orders.length, amount: totalAmount.toFixed(2) };
 }
 
@@ -113,7 +113,7 @@ async function getMonthStats() {
     createdAt: _.gte(firstDay)
   }).get();
   const orders = res.data;
-  const totalAmount = orders.reduce((sum, o) => sum + o.amount, 0);
+  const totalAmount = orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
   return { count: orders.length, amount: totalAmount.toFixed(2) };
 }
 
@@ -136,7 +136,7 @@ async function getStatsDaily(y, m) {
       var t = new Date(o.createdAt);
       return t >= dayStart && t < dayEnd;
     });
-    var dayAmount = dayOrders.reduce(function (s, o) { return s + o.amount; }, 0);
+    var dayAmount = dayOrders.reduce(function (s, o) { return s + (Number(o.amount) || 0); }, 0);
     daily.push({ day: d, count: dayOrders.length, amount: dayAmount });
   }
   return daily;
@@ -174,7 +174,7 @@ async function getMonthStatsFor(y, m) {
     createdAt: _.gte(firstDay).and(_.lt(lastDay))
   }).get();
   var orders = res.data;
-  var totalAmount = orders.reduce(function (sum, o) { return sum + o.amount; }, 0);
+  var totalAmount = orders.reduce(function (sum, o) { return sum + (Number(o.amount) || 0); }, 0);
   return { count: orders.length, amount: totalAmount.toFixed(2) };
 }
 
@@ -230,9 +230,9 @@ async function getUserSettings() {
   const res = await db.collection('settings').where({}).get();
   if (res.data.length > 0) return res.data[0];
   const addRes = await db.collection('settings').add({
-    data: { plan: 'free', maxOrders: 50, orderCount: 0 }
+    data: { plan: 'free', maxOrders: 50, orderCount: 0, expiresAt: null }
   });
-  return { _id: addRes._id, plan: 'free', maxOrders: 50, orderCount: 0 };
+  return { _id: addRes._id, plan: 'free', maxOrders: 50, orderCount: 0, expiresAt: null };
 }
 
 function incrementOrderCount() {

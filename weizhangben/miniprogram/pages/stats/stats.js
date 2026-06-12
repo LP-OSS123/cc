@@ -2,9 +2,9 @@ const db = require('../../utils/db.js');
 
 Page({
   data: {
-    selectedYear: 2026,
-    selectedMonth: 1,
-    pickerValue: '2026-01',
+    selectedYear: 0,
+    selectedMonth: 0,
+    pickerValue: '',
     monthAmount: '0.00',
     monthCount: 0,
     avgDaily: '0.00',
@@ -46,13 +46,13 @@ Page({
       for (var i = 0; i < dailyStats.length; i++) {
         if (dailyStats[i].amount > maxAmount) maxAmount = dailyStats[i].amount;
       }
-      for (var i = 0; i < dailyStats.length; i++) {
-        dailyStats[i].percent = maxAmount > 0 ? Math.max((dailyStats[i].amount / maxAmount) * 100, 2) : 0;
+      for (var j = 0; j < dailyStats.length; j++) {
+        dailyStats[j].percent = maxAmount > 0 ? Math.max((dailyStats[j].amount / maxAmount) * 100, 2) : 0;
       }
 
       var totalOrders = monthStats.count || 1;
-      for (var i = 0; i < statusDist.length; i++) {
-        statusDist[i].percent = Math.round((statusDist[i].count / totalOrders) * 100);
+      for (var k = 0; k < statusDist.length; k++) {
+        statusDist[k].percent = Math.round((statusDist[k].count / totalOrders) * 100);
       }
 
       var daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -71,7 +71,7 @@ Page({
         statusDist: statusDist
       });
     } catch (err) {
-      console.error('加载统计失败', err);
+      wx.showToast({ title: '加载统计失败', icon: 'none' });
     }
   },
 
